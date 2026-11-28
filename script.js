@@ -22,11 +22,12 @@
    ================================================================ */
 
 /* ЗАМЕНИТЕ ПАРОЛЬ ХОЗЯИНА */
-const OWNER_PASSWORD = 'admin123';
+const OWNER_PASSWORD = 'Warten24680';
 
 /* ВСТАВЬТЕ ВАШ X-Master-Key С САЙТА JSONBIN.IO В КАВЫЧКИ НИЖЕ: */
 const JSONBIN_KEY = '$2a$10$yCltye0vosWP.8J23/kCPOt2Jz2cZSdO.oGCnLhuaWi1Eta.2Sz2a';
 const BLOB_API = 'https://jsonbin.io';
+
 
 const REFRESH_MS = 20000;
 const LS_DB_KEY   = 'wishlist_platform_db_id';
