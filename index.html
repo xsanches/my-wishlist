@@ -287,6 +287,297 @@
   </div>
 </div>
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WISHLIST PLATFORM • Создавай и делись вишлистами</title>
+
+<!-- ============================================================
+     ШРИФТЫ (п.1 ТЗ): читаемые шрифты с ПОЛНОЙ поддержкой кириллицы.
+     Montserrat / Rubik / Nunito — текст, кнопки, описания.
+     Press Start 2P — ТОЛЬКО крупные декоративные заголовки ретро-тем.
+     ============================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Press+Start+2P&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
+<!-- Базовые стили платформы (структура, layout, компоненты) -->
+<link rel="stylesheet" href="style.css">
+<!-- Мульти-темы оформления (9 палитр, переключение через data-theme) -->
+<link rel="stylesheet" href="themes.css">
+</head>
+
+<!-- data-theme управляет всей палитрой и стилем карточек (см. themes.css).
+     Значения: matcha | extra-matcha | strawberry-party | newyear |
+               neuro-glass | scrapbook | comic | pop | swamp -->
+<body data-theme="matcha">
+
+<!-- Декоративный фон текущей темы (лучи, клетка, горошек и т.п.) -->
+<div class="bg-decor" aria-hidden="true"></div>
+
+<!-- ============================== ШАПКА САЙТА ============================== -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#" onclick="return false;" title="На главную">
+      <span class="logo-badge">🎁</span>
+      <span class="logo-text">Wish<span class="logo-accent">List</span></span>
+    </a>
+
+    <!-- Навигация: три режима + кнопка хозяина -->
+    <nav class="main-nav" id="mainNav">
+      <button class="nav-btn active" data-view="current" type="button">Текущий вишлист</button>
+      <button class="nav-btn" data-view="catalog" type="button">Все вишлисты</button>
+      <button class="nav-btn nav-btn-create" data-view="create" type="button">+ Создать свой вишлист</button>
+      <button class="nav-btn nav-owner" id="ownerBtn" type="button" title="Вход для хозяина сайта">🔑 Хозяин</button>
+    </nav>
+  </div>
+</header>
+
+<main class="site-main">
+
+<!-- ======================================================================
+     ЭКРАН 1: ТЕКУЩИЙ ВИШЛИСТ (страница просмотра конкретного списка)
+     ====================================================================== -->
+<section class="view" id="viewCurrent">
+
+  <!-- Верхний баннер (Hero-шапка выбранного вишлиста) -->
+  <div class="hero" id="wlHero">
+    <div class="hero-corner hero-corner-left"  id="heroOwner">#WISHLIST</div>
+    <div class="hero-corner hero-corner-right" id="heroDate">Дата праздника</div>
+    <h1 class="hero-title" id="heroTitle">МОЙ ВИШЛИСТ</h1>
+    <div class="hero-badge" id="heroBadge">СПИСОК ЖЕЛАНИЙ</div>
+    <p class="hero-greeting" id="heroGreeting"></p>
+
+    <!-- Пиксельный декор шапки (SVG показан только в ретро-темах) -->
+    <div class="hero-decor" aria-hidden="true">
+      <svg class="hd hd-cup" width="72" height="72" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <rect x="3" y="6" width="8" height="7" fill="#A2AD61"/><rect x="3" y="6" width="8" height="2" fill="#E3E38D"/>
+        <rect x="11" y="7" width="2" height="4" fill="#A2AD61"/><rect x="12" y="8" width="1" height="2" fill="#F1E8C1"/>
+        <rect x="2" y="13" width="10" height="1" fill="#3A2228"/>
+        <rect x="5" y="2" width="1" height="3" fill="#DA95AA"/><rect x="8" y="3" width="1" height="2" fill="#DA95AA"/>
+      </svg>
+      <svg class="hd hd-berry" width="60" height="60" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <rect x="4" y="5" width="8" height="8" fill="#BD5D5E"/><rect x="5" y="4" width="6" height="9" fill="#D1739B"/>
+        <rect x="6" y="6" width="1" height="1" fill="#F1E8C1"/><rect x="9" y="8" width="1" height="1" fill="#F1E8C1"/>
+        <rect x="7" y="9" width="1" height="1" fill="#F1E8C1"/>
+        <rect x="5" y="2" width="6" height="2" fill="#A2AD61"/><rect x="7" y="1" width="2" height="1" fill="#A2AD61"/>
+      </svg>
+      <svg class="hd hd-star" width="48" height="48" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <rect x="7" y="2" width="2" height="12" fill="#E3E38D"/><rect x="2" y="7" width="12" height="2" fill="#E3E38D"/>
+        <rect x="4" y="4" width="8" height="8" fill="#E3E38D"/><rect x="6" y="6" width="4" height="4" fill="#F1E8C1"/>
+      </svg>
+      <svg class="hd hd-cloud" width="84" height="44" viewBox="0 0 21 11" shape-rendering="crispEdges">
+        <rect x="5" y="2" width="8" height="3" fill="#F1E8C1"/><rect x="2" y="4" width="15" height="4" fill="#F1E8C1"/>
+        <rect x="4" y="8" width="12" height="2" fill="#E9C9D4"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Блок «Как это работает» — 2 колонки -->
+  <div class="howto">
+    <div class="window howto-window">
+      <div class="window-bar">
+        <span class="wb-dots"><i></i><i></i><i></i></span>
+        <span class="wb-title">C:\HELP\HOWTO.EXE</span>
+        <span class="wb-x">×</span>
+      </div>
+      <div class="window-body">
+        <h2 class="section-title">Как это работает</h2>
+        <ol class="steps">
+          <!-- ЗАМЕНИТЕ: тексты инструкции под свой праздник при необходимости -->
+          <li><b>Выбери подарок.</b> Пролистай полку желаний и найди то, что тебе по душе (или по душе имениннику).</li>
+          <li><b>Нажми «Забронировать».</b> Укажи своё имя — или оставь «Тайный друг», тогда никто не узнает о подарке до праздника.</li>
+          <li><b>Дари!</b> Хозяин вишлиста видит актуальный список, а забронированный подарок скрыт от других гостей штампом «ЗАБРОНИРОВАНО!».</li>
+        </ol>
+      </div>
+    </div>
+    <div class="quest-panel">
+      <div class="quest-badge" aria-hidden="true">
+        <span class="qb-line qb-l1">LEVEL UP!</span>
+        <span class="qb-line qb-l2">GIFT QUEST</span>
+        <span class="qb-line qb-l3">★ • LVL UP! • ★</span>
+      </div>
+      <div class="quest-stats" id="questStats"><!-- заполняет script.js --></div>
+    </div>
+  </div>
+
+  <!-- Панель управления: фильтры, тема, ссылки, редактирование -->
+  <div class="controls">
+    <div class="filter-group" role="group" aria-label="Фильтр подарков">
+      <button class="pill active" data-filter="all" type="button">Все <span class="cnt" id="cntAll">0</span></button>
+      <button class="pill" data-filter="free" type="button">Свободные <span class="cnt" id="cntFree">0</span></button>
+      <button class="pill" data-filter="taken" type="button">Занятые <span class="cnt" id="cntTaken">0</span></button>
+    </div>
+    <div class="control-actions">
+      <select class="theme-select" id="themeSelect" title="Тема оформления этого вишлиста">
+        <option value="matcha">🍵🍓 Matcha Strawberry</option>
+        <option value="extra-matcha">🌿 Extra Matcha</option>
+        <option value="strawberry-party">🍓 Strawberry Party</option>
+        <option value="newyear">🎄 Новогодняя уютная</option>
+        <option value="neuro-glass">🔮 Нейро-стекло</option>
+        <option value="scrapbook">🎀 Нежный коллаж</option>
+        <option value="comic">💥 Комикс / Ретро-постер</option>
+        <option value="pop">🌈 Яркий поп-арт</option>
+        <option value="swamp">🐸 Болотное фэнтези</option>
+      </select>
+      <button class="btn btn-pink" id="copyLinkBtn" type="button">🔗 Скопировать ссылку на этот вишлист</button>
+      <button class="btn btn-ghost" id="editFromViewBtn" type="button" hidden>✏️ Редактировать вишлист</button>
+    </div>
+  </div>
+
+  <!-- Сетка подарков (ретро-окна) -->
+  <div class="gift-grid" id="giftGrid"><!-- генерирует script.js --></div>
+  <div class="empty-note" id="currentEmpty" hidden>
+    Этот вишлист пуст или подарки не проходят фильтр. Попробуйте другой фильтр 🧭
+  </div>
+
+  <!-- Модальное окно бронирования -->
+  <div class="modal-overlay" id="bookModal" hidden>
+    <div class="window modal-window">
+      <div class="window-bar">
+        <span class="wb-dots"><i></i><i></i><i></i></span>
+        <span class="wb-title">BOOK.GIFT — оформление брони</span>
+        <span class="wb-x" id="bookModalX">×</span>
+      </div>
+      <div class="window-body">
+        <p class="modal-text">Вы хотите забронировать подарок <b id="bmGiftName"></b>.<br>Как вас представить?</p>
+        <input class="field" id="bmGuestName" type="text" maxlength="40" placeholder="Ваше имя (или оставьте «Тайный друг»)">
+        <div class="modal-actions">
+          <button class="btn btn-pink" id="bmConfirm" type="button">✔ Забронировать</button>
+          <button class="btn btn-ghost" id="bmCancel" type="button">Отмена</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     ЭКРАН 2: КАТАЛОГ — ВСЕ ВИШЛИСТЫ ПЛАТФОРМЫ
+     ====================================================================== -->
+<section class="view" id="viewCatalog" hidden>
+  <div class="page-head">
+    <h1 class="page-title">Все вишлисты</h1>
+    <p class="page-sub">Общая база платформы: заходите в гости к друзьям, смотрите их списки желаний и бронируйте подарки. Данные обновляются автоматически каждые 20 секунд.</p>
+  </div>
+  <div class="catalog-grid" id="catalogGrid"><!-- генерирует script.js --></div>
+  <div class="empty-note" id="catalogEmpty" hidden>Пока никто не создал вишлистов. Будьте первым — нажмите «+ Создать свой вишлист»! ✨</div>
+</section>
+
+<!-- ======================================================================
+     ЭКРАН 3: КОНСТРУКТОР (создание и редактирование вишлиста)
+     ====================================================================== -->
+<section class="view" id="viewCreate" hidden>
+  <div class="page-head">
+    <h1 class="page-title" id="builderTitle">Создать свой вишлист</h1>
+    <p class="page-sub" id="builderSub">Заполните анкету — платформа сохранит вишлист в общую базу и выдаст уникальную ссылку для друзей.</p>
+  </div>
+
+  <form class="window builder-window" id="builderForm">
+    <div class="window-bar">
+      <span class="wb-dots"><i></i><i></i><i></i></span>
+      <span class="wb-title" id="builderBarTitle">NEW_WISHLIST.EXE</span>
+      <span class="wb-x" aria-hidden="true">×</span>
+    </div>
+    <div class="window-body">
+
+      <!-- Основные поля -->
+      <div class="form-grid">
+        <label class="fl">Имя владельца *
+          <input class="field" id="fOwner" type="text" maxlength="40" required placeholder="Например: Маша">
+        </label>
+        <label class="fl">Название праздника *
+          <input class="field" id="fOccasion" type="text" maxlength="60" required placeholder="Например: День рождения — 25">
+        </label>
+        <label class="fl">Дата события
+          <input class="field" id="fDate" type="date">
+        </label>
+        <label class="fl">Тема оформления
+          <select class="field" id="fTheme">
+            <option value="matcha">🍵🍓 Matcha Strawberry — базовая ретро</option>
+            <option value="extra-matcha">🌿 Extra Matcha — нежно-зелёная</option>
+            <option value="strawberry-party">🍓 Strawberry Party — ярко-розовая</option>
+            <option value="newyear">🎄 Новогодняя уютная — крафт и клетка</option>
+            <option value="neuro-glass">🔮 Нейро-стекло — glassmorphism</option>
+            <option value="scrapbook">🎀 Нежный коллаж — скрапбук</option>
+            <option value="comic">💥 Комикс / Ретро-постер</option>
+            <option value="pop">🌈 Яркий поп-арт / журнал</option>
+            <option value="swamp">🐸 Болотное фэнтези — RPG-квест</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="fl fl-wide">Приветственный текст для гостей
+        <textarea class="field" id="fGreeting" rows="3" maxlength="400" placeholder="Например: Привет! Я очень жду этот праздник — выбирайте подарок из списка, а я буду искренне рада 🍓"></textarea>
+      </label>
+
+      <label class="fl fl-wide">PIN-код для редактирования (необязательно)
+        <input class="field pin-field" id="fPin" type="text" inputmode="numeric" maxlength="4" placeholder="4 цифры — по нему вы сможете редактировать вишлист с любого устройства">
+      </label>
+
+      <hr class="sep">
+
+      <!-- Динамические карточки подарков -->
+      <div class="gifts-editor-head">
+        <h2 class="section-title">Подарки</h2>
+        <button class="btn btn-green" id="addGiftRow" type="button">+ Добавить подарок</button>
+      </div>
+      <div id="giftRows"><!-- строки конструктора генерирует script.js --></div>
+
+      <hr class="sep">
+
+      <div class="builder-actions">
+        <button class="btn btn-pink btn-big" id="saveWishlist" type="submit">💾 Сохранить и получить ссылку</button>
+        <button class="btn btn-ghost" id="cancelEdit" type="button" hidden>Отменить редактирование</button>
+      </div>
+      <p class="hint">После сохранения ссылка вида <code>?db=…&amp;list=…</code> скопируется автоматически — отправляйте её друзьям!</p>
+    </div>
+  </form>
+</section>
+
+</main>
+
+<!-- ============================== ПОДВАЛ ============================== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="foot-col">
+      <b>WishList Platform</b>
+      <p>Уютная платформа для списков желаний: создавайте вишлисты, делитесь ссылками и бронируйте подарки вместе с друзьями.</p>
+    </div>
+    <div class="foot-col foot-links">
+      <a href="#" data-view="catalog">Все вишлисты</a>
+      <a href="#" data-view="create">Создать вишлист</a>
+      <a href="#" id="ownerFooterBtn">🔑 Вход для хозяина</a>
+    </div>
+  </div>
+  <div class="foot-sign">© 2026 • сделано с 🍵 и 🍓 • данные хранятся в jsonblob.com + localStorage</div>
+</footer>
+
+<!-- Всплывающие уведомления -->
+<div class="toast" id="toast" hidden></div>
+
+<!-- Модальное окно входа хозяина -->
+<div class="modal-overlay" id="ownerModal" hidden>
+  <div class="window modal-window">
+    <div class="window-bar">
+      <span class="wb-dots"><i></i><i></i><i></i></span>
+      <span class="wb-title">ACCESS — вход для хозяина</span>
+      <span class="wb-x" id="ownerModalX">×</span>
+    </div>
+    <div class="window-body">
+      <p class="modal-text">Введите пароль хозяина сайта, чтобы получить права администратора: удаление вишлистов, редактирование чужих списков и принудительное снятие любой брони.</p>
+      <input class="field" id="ownerPass" type="password" placeholder="Пароль хозяина">
+      <div class="modal-actions">
+        <button class="btn btn-pink" id="ownerLogin" type="button">Войти</button>
+        <button class="btn btn-ghost" id="ownerLogout" type="button" hidden>Выйти из режима хозяина</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script src="script.js"></script>
+</body>
+</html>
 </body>
 </html>
