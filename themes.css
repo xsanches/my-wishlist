@@ -1,0 +1,538 @@
+/* ============================================================
+   THEMES.CSS — мульти-темы оформления платформы (п.2 ТЗ)
+   Каждая тема переопределяет CSS-переменные, которые использует
+   style.css. Переключение: <body data-theme="..."> мгновенно меняет
+   палитру, шрифты заголовков, рамки, тени и стиль карточек.
+
+   Темы:
+   1. matcha            🍵🍓 Matcha Strawberry (базовая ретро-ОС)
+   2. extra-matcha      🌿 Extra Matcha (нежно-зелёная вариация)
+   3. strawberry-party  🍓 Strawberry Party (ярко-розовая вариация)
+   4. newyear           🎄 Новогодняя уютная (крафт + клетка, билеты)
+   5. neuro-glass       🔮 Нейро-стекло (glassmorphism)
+   6. scrapbook         🎀 Нежный коллаж (скрапбук, полароид)
+   7. comic             💥 Комикс / Ретро-постер
+   8. pop               🌈 Яркий поп-арт / журнал
+   9. swamp             🐸 Болотное фэнтези (RPG-квест)
+   ============================================================ */
+
+/* ---------- Общие переменные по умолчанию (Matcha Strawberry) ---------- */
+:root {
+  --font-body: 'Montserrat', 'Rubik', sans-serif;
+  --font-display: 'Press Start 2P', monospace;
+
+  --page-bg: #A2AD61;
+  --card: #F1E8C1;
+  --ink: #3A2228;
+  --text: #3A2228;
+  --muted: rgba(58,34,40,.75);
+  --accent: #D1739B;
+  --accent-soft: #DA95AA;
+  --accent-2: #A2AD61;
+  --on-accent: #fff;
+  --on-accent-2: #fff;
+  --danger: #BD5D5E;
+  --ok: #4C7A2F;
+
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-badge: 999px;
+  --el-border: 3px solid #3A2228;
+  --panel-border: 4px solid #3A2228;
+  --el-shadow: 4px 4px 0 rgba(58,34,40,.55);
+  --panel-shadow: 7px 7px 0 rgba(58,34,40,.5);
+
+  --title-color: #D1739B;
+  --title-shadow: 4px 4px 0 #3A2228, 8px 8px 0 rgba(58,34,40,.25);
+  --title-spacing: 1px;
+  --decor-opacity: 1;
+}
+
+/* ============================================================
+   1. 🍵🍓 MATCHA STRAWBERRY — базовая ретро-тема (значения из :root)
+   ============================================================ */
+body[data-theme="matcha"] {
+  --header-bg: rgba(58,34,40,.94);
+  --header-text: #F1E8C1;
+  --header-border: 4px solid #3A2228;
+  --hero-bg: linear-gradient(160deg, #E9C9D4 0%, #F1E8C1 55%, #E0E5A2 100%);
+  --badge-bg: #E3E38D;
+  --badge-text: #3A2228;
+  --badge-strong: #BD5D5E;
+  --window-bar: #DA95AA;
+  --bar-text: #3A2228;
+  --dot: #F1E8C1;
+  --chip-bg: #3A2228; --chip-text: #F1E8C1;
+  --price-bg: #E3E38D; --price-text: #3A2228;
+  --photo-bg: #E0E5A2;
+  --controls-bg: rgba(58,34,40,.14);
+  --input-bg: #FFFDF2;
+  --row-bg: rgba(255,255,255,.55);
+  --footer-bg: #2D2638;
+  --footer-text: #F1E8C1;
+  --toast-bg: #3A2228; --toast-text: #F1E8C1;
+  --booked-bg: rgba(189,93,94,.14);
+  --nav-bg: transparent;
+}
+.bg-decor, body[data-theme="matcha"] .bg-decor { background: var(--page-bg); }
+
+/* ============================================================
+   2. 🌿 EXTRA MATCHA — преобладание нежно-зелёных оттенков
+   ============================================================ */
+body[data-theme="extra-matcha"] {
+  --page-bg: #D8DD80;
+  --card: #F1E8C1;
+  --accent: #7C8A3E;
+  --accent-soft: #A2AD61;
+  --accent-2: #A2AD61;
+  --hero-bg: linear-gradient(160deg, #E0E5A2 0%, #F1E8C1 50%, #D8DD80 100%);
+  --badge-bg: #E3E38D;
+  --badge-strong: #5C6B2F;
+  --window-bar: #A2AD61;
+  --bar-text: #F1E8C1;
+  --price-bg: #E0E5A2;
+  --photo-bg: #E0E5A2;
+  --title-color: #5C6B2F;
+  --header-bg: rgba(60,70,30,.94);
+  --footer-bg: #26301A;
+  --danger: #BD5D5E;
+  --controls-bg: rgba(60,70,30,.14);
+  --input-bg: #FCFCEA;
+  --toast-bg: #3B4522; --toast-text: #F1E8C1;
+  --booked-bg: rgba(189,93,94,.12);
+}
+
+/* ============================================================
+   3. 🍓 STRAWBERRY PARTY — ярко-розовая вариация
+   ============================================================ */
+body[data-theme="strawberry-party"] {
+  --page-bg: #E9C9D4;
+  --card: #FBEFF4;
+  --accent: #D1739B;
+  --accent-soft: #C596A6;
+  --accent-2: #BD5D5E;
+  --hero-bg: linear-gradient(160deg, #F1E8C1 0%, #E9C9D4 55%, #DA95AA 100%);
+  --badge-bg: #DA95AA;
+  --badge-text: #3A2228;
+  --badge-strong: #BD5D5E;
+  --window-bar: #D1739B;
+  --bar-text: #FBEFF4;
+  --price-bg: #DA95AA; --price-text: #3A2228;
+  --photo-bg: #E9C9D4;
+  --title-color: #BD5D5E;
+  --header-bg: rgba(120,45,70,.94);
+  --footer-bg: #3D1F2C;
+  --controls-bg: rgba(120,45,70,.12);
+  --input-bg: #FFF7FA;
+  --row-bg: rgba(255,255,255,.6);
+  --toast-bg: #6E2A45; --toast-text: #FBEFF4;
+  --booked-bg: rgba(189,93,94,.16);
+}
+
+/* ============================================================
+   4. 🎄 NEW YEAR CRAFT — тёмно-хвойный + бордо, клетчатый фон,
+      карточки-билетики с перфорацией и золотыми акцентами
+   ============================================================ */
+body[data-theme="newyear"] {
+  --page-bg: #1E3A2A;
+  --card: #F3EAD8;                 /* крафтовая бумага */
+  --ink: #2B1A16;
+  --text: #2B1A16;
+  --muted: rgba(43,26,22,.75);
+  --accent: #9B2226;               /* бордово-красный */
+  --accent-soft: #C9A227;          /* золото */
+  --accent-2: #2F5D3F;             /* хвойный зелёный */
+  --on-accent: #FFF6E3;
+  --on-accent-2: #FFF6E3;
+  --danger: #9B2226;
+  --ok: #2F5D3F;
+  --font-display: 'Rubik', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+
+  --hero-bg:
+    repeating-linear-gradient(45deg, rgba(155,34,38,.10) 0 14px, transparent 14px 28px),
+    repeating-linear-gradient(-45deg, rgba(47,93,63,.12) 0 14px, transparent 14px 28px),
+    linear-gradient(160deg, #F3EAD8 0%, #EADDC0 100%);
+  --badge-bg: #9B2226; --badge-text: #FFF6E3; --badge-strong: #C9A227;
+  --window-bar: #2F5D3F; --bar-text: #FFF6E3; --dot: #C9A227;
+  --chip-bg: #2B1A16; --chip-text: #F3EAD8;
+  --price-bg: #C9A227; --price-text: #2B1A16;
+  --photo-bg: #EADDC0;
+  --title-color: #9B2226;
+  --title-shadow: 3px 3px 0 rgba(43,26,22,.35);
+  --title-spacing: .5px;
+  --header-bg: rgba(30,58,42,.95);
+  --header-border: 4px solid #C9A227;
+  --footer-bg: #14261C;
+  --footer-text: #F3EAD8;
+  --controls-bg: rgba(243,234,216,.12);
+  --input-bg: #FBF5E8;
+  --row-bg: rgba(251,245,232,.85);
+  --toast-bg: #2B1A16; --toast-text: #F3EAD8;
+  --booked-bg: rgba(155,34,38,.12);
+  --el-shadow: 4px 4px 0 rgba(20,38,28,.55);
+  --panel-shadow: 7px 7px 0 rgba(20,38,28,.55);
+  --decor-opacity: 0;
+}
+/* Клетчатый «крафтовый» фон страницы */
+body[data-theme="newyear"] .bg-decor {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,246,227,.05) 0 18px, transparent 18px 36px),
+    repeating-linear-gradient(-45deg, rgba(255,246,227,.05) 0 18px, transparent 18px 36px),
+    #1E3A2A;
+}
+/* Карточки подарков — праздничные ярлычки-билетики с перфорацией */
+body[data-theme="newyear"] .gift-card.window {
+  border-radius: 14px;
+  border-style: solid;
+}
+body[data-theme="newyear"] .gift-card.window::before,
+body[data-theme="newyear"] .gift-card.window::after {
+  content: ""; position: absolute; top: 46px; width: 18px; height: 18px;
+  background: var(--page-bg); border: 3px solid var(--ink); border-radius: 50%;
+}
+body[data-theme="newyear"] .gift-card.window { position: relative; }
+body[data-theme="newyear"] .gift-card.window::before { left: -12px; }
+body[data-theme="newyear"] .gift-card.window::after  { right: -12px; }
+body[data-theme="newyear"] .gift-price { letter-spacing: 1px; text-transform: uppercase; font-size: 13px; }
+body[data-theme="newyear"] .quest-badge { border-radius: 12px; transform: rotate(3deg); }
+body[data-theme="newyear"] .qb-l3 { color: #C9A227; }
+
+/* ============================================================
+   5. 🔮 NEURO GLASSMORPHISM — лаванда + небо, стекло и blur
+   ============================================================ */
+body[data-theme="neuro-glass"] {
+  --page-bg: linear-gradient(135deg, #E6E0FA 0%, #CFE8FA 50%, #EADDF7 100%);
+  --card: rgba(255,255,255,.45);
+  --ink: #4A4470;
+  --text: #35315A;
+  --muted: rgba(53,49,90,.7);
+  --accent: #7C6FE0;
+  --accent-soft: #5EC8E8;
+  --accent-2: #9B8CFF;
+  --on-accent: #fff;
+  --danger: #E06A8C;
+  --ok: #46B39A;
+  --font-display: 'Rubik', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+
+  --hero-bg: linear-gradient(135deg, rgba(230,224,250,.75), rgba(207,232,250,.7));
+  --badge-bg: rgba(255,255,255,.55); --badge-text: #35315A; --badge-strong: #7C6FE0;
+  --window-bar: rgba(255,255,255,.5); --bar-text: #35315A; --dot: #9B8CFF;
+  --chip-bg: rgba(124,111,224,.85); --chip-text: #fff;
+  --price-bg: rgba(255,255,255,.65); --price-text: #5B4FC8;
+  --photo-bg: rgba(255,255,255,.35);
+  --title-color: #5B4FC8;
+  --title-shadow: 0 6px 24px rgba(124,111,224,.35);
+  --header-bg: rgba(255,255,255,.4);
+  --header-border: 1px solid rgba(255,255,255,.6);
+  --footer-bg: #241F45;
+  --footer-text: #EAE6FF;
+  --controls-bg: rgba(255,255,255,.35);
+  --input-bg: rgba(255,255,255,.55);
+  --row-bg: rgba(255,255,255,.35);
+  --toast-bg: rgba(53,49,90,.9); --toast-text: #EAE6FF;
+  --booked-bg: rgba(224,106,140,.14);
+  --el-border: 1px solid rgba(255,255,255,.65);
+  --panel-border: 1px solid rgba(255,255,255,.65);
+  --el-shadow: 0 8px 24px rgba(90,80,160,.18);
+  --panel-shadow: 0 16px 40px rgba(90,80,160,.22);
+  --radius-sm: 12px; --radius-md: 18px; --radius-lg: 22px;
+  --decor-opacity: 0;
+}
+body[data-theme="neuro-glass"] .bg-decor {
+  background:
+    radial-gradient(600px 400px at 15% 10%, rgba(155,140,255,.5), transparent 70%),
+    radial-gradient(700px 500px at 85% 30%, rgba(94,200,232,.45), transparent 70%),
+    radial-gradient(600px 500px at 50% 90%, rgba(255,170,220,.35), transparent 70%),
+    linear-gradient(135deg, #E6E0FA, #CFE8FA);
+}
+/* Стеклянные поверхности */
+body[data-theme="neuro-glass"] .window,
+body[data-theme="neuro-glass"] .controls,
+body[data-theme="neuro-glass"] .pill,
+body[data-theme="neuro-glass"] .stat-chip,
+body[data-theme="neuro-glass"] .theme-select {
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+body[data-theme="neuro-glass"] .window-bar { backdrop-filter: blur(10px); }
+/* Неоновые градиентные кнопки */
+body[data-theme="neuro-glass"] .btn-pink {
+  background: linear-gradient(90deg, #7C6FE0, #5EC8E8);
+  border: none; box-shadow: 0 6px 20px rgba(124,111,224,.45);
+}
+body[data-theme="neuro-glass"] .btn-green {
+  background: linear-gradient(90deg, #46B39A, #5EC8E8);
+  border: none; box-shadow: 0 6px 20px rgba(70,179,154,.4);
+}
+body[data-theme="neuro-glass"] .btn-ghost { background: rgba(255,255,255,.5); }
+body[data-theme="neuro-glass"] .stamp span {
+  background: rgba(224,106,140,.85); border-style: solid; border-color: #fff;
+  box-shadow: 0 8px 24px rgba(224,106,140,.5); border-radius: 12px;
+}
+
+/* ============================================================
+   6. 🎀 SCRAPBOOK PINK — скрапбук: стикеры, полароид, рукописный шрифт
+   ============================================================ */
+body[data-theme="scrapbook"] {
+  --page-bg: #FBF1F0;
+  --card: #FFFDFB;
+  --ink: #8A5A64;
+  --text: #5C3D46;
+  --muted: rgba(92,61,70,.72);
+  --accent: #E88FA8;
+  --accent-soft: #F3C1CE;
+  --accent-2: #BFD8B5;
+  --on-accent: #fff;
+  --danger: #C96A7E;
+  --ok: #7BA05B;
+  --font-display: 'Caveat', cursive;
+  --font-body: 'Nunito', sans-serif;
+
+  --hero-bg: linear-gradient(160deg, #FDEBEE 0%, #FFFDFB 60%, #F7E3E8 100%);
+  --badge-bg: #F3C1CE; --badge-text: #5C3D46; --badge-strong: #C96A7E;
+  --window-bar: #F7DCE2; --bar-text: #8A5A64; --dot: #E88FA8;
+  --chip-bg: #E88FA8; --chip-text: #fff;
+  --price-bg: #F3C1CE; --price-text: #5C3D46;
+  --photo-bg: #FDEBEE;
+  --title-color: #C96A7E;
+  --title-shadow: 2px 3px 0 rgba(201,106,126,.25);
+  --header-bg: rgba(255,253,251,.92);
+  --header-border: 2px dashed #E88FA8;
+  --footer-bg: #6E4650;
+  --footer-text: #FDEBEE;
+  --controls-bg: rgba(243,193,206,.25);
+  --input-bg: #FFFFFF;
+  --row-bg: #FFFDFB;
+  --toast-bg: #8A5A64; --toast-text: #FFFDFB;
+  --booked-bg: rgba(201,106,126,.12);
+  --el-border: 2px solid #E4B7C2;
+  --panel-border: 2px solid #E4B7C2;
+  --el-shadow: 4px 6px 14px rgba(180,120,140,.25);
+  --panel-shadow: 6px 10px 24px rgba(180,120,140,.28);
+  --radius-sm: 10px; --radius-md: 14px; --radius-lg: 18px;
+  --decor-opacity: 0;
+}
+/* Мелкий горошек на фоне */
+body[data-theme="scrapbook"] .bg-decor {
+  background:
+    radial-gradient(#F3C1CE 2.5px, transparent 3px),
+    radial-gradient(#FDE3C8 2px, transparent 2.5px),
+    #FBF1F0;
+  background-size: 46px 46px, 60px 60px;
+  background-position: 0 0, 23px 30px;
+}
+/* Карточки — слегка повёрнутые «бумажные» странички */
+body[data-theme="scrapbook"] .gift-card:nth-child(3n+1) { transform: rotate(-1.2deg); }
+body[data-theme="scrapbook"] .gift-card:nth-child(3n+2) { transform: rotate(.9deg); }
+body[data-theme="scrapbook"] .gift-card:nth-child(3n)   { transform: rotate(-.6deg); }
+body[data-theme="scrapbook"] .gift-card:hover { transform: rotate(0) translateY(-4px); }
+/* Фото — рамка полароида */
+body[data-theme="scrapbook"] .gift-photo {
+  background: #fff; padding: 10px 10px 30px; border: 1px solid #EED3DA;
+  box-shadow: 3px 5px 12px rgba(180,120,140,.25); aspect-ratio: auto;
+}
+/* «Скотч» сверху карточек */
+body[data-theme="scrapbook"] .gift-card.window::before {
+  content: ""; position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-3deg);
+  width: 90px; height: 24px; background: rgba(243,193,206,.6);
+  border-left: 2px dotted rgba(255,255,255,.8); border-right: 2px dotted rgba(255,255,255,.8);
+  z-index: 4;
+}
+body[data-theme="scrapbook"] .gift-card.window { position: relative; }
+body[data-theme="scrapbook"] .window-bar { border-bottom: 1px dashed #E4B7C2; }
+body[data-theme="scrapbook"] .hero-title, body[data-theme="scrapbook"] .page-title { line-height: 1.05; }
+body[data-theme="scrapbook"] .stamp span {
+  font-family: 'Caveat', cursive; font-size: 22px; background: rgba(201,106,126,.9);
+  border: 2px solid #fff; border-radius: 10px; box-shadow: 3px 5px 12px rgba(110,70,80,.4);
+}
+
+/* ============================================================
+   7. 💥 VINTAGE COMIC — бежевая бумага, красный/горчичный/чёрный
+   ============================================================ */
+body[data-theme="comic"] {
+  --page-bg: #EFE5CD;
+  --card: #F6EFDC;
+  --ink: #1B1B1B;
+  --text: #1B1B1B;
+  --muted: rgba(27,27,27,.72);
+  --accent: #C0392B;
+  --accent-soft: #E0A93B;
+  --accent-2: #1B1B1B;
+  --on-accent: #fff;
+  --on-accent-2: #F6EFDC;
+  --danger: #C0392B;
+  --ok: #3E6B3A;
+  --font-display: 'Rubik', sans-serif;
+  --font-body: 'Rubik', sans-serif;
+
+  --hero-bg:
+    radial-gradient(circle at 85% 15%, rgba(224,169,59,.35) 0 12%, transparent 13%),
+    repeating-radial-gradient(circle at 50% 50%, rgba(27,27,27,.05) 0 2px, transparent 2px 14px),
+    linear-gradient(160deg, #F6EFDC 0%, #EFE5CD 100%);
+  --badge-bg: #E0A93B; --badge-text: #1B1B1B; --badge-strong: #C0392B;
+  --window-bar: #1B1B1B; --bar-text: #F6EFDC; --dot: #E0A93B;
+  --chip-bg: #1B1B1B; --chip-text: #F6EFDC;
+  --price-bg: #C0392B; --price-text: #fff;
+  --photo-bg: #E8DCC0;
+  --title-color: #C0392B;
+  --title-shadow: 4px 4px 0 #1B1B1B;
+  --title-spacing: 1px;
+  --header-bg: #1B1B1B;
+  --header-border: 4px solid #C0392B;
+  --footer-bg: #1B1B1B;
+  --footer-text: #F6EFDC;
+  --controls-bg: rgba(27,27,27,.08);
+  --input-bg: #FFFBEF;
+  --row-bg: rgba(255,251,239,.9);
+  --toast-bg: #1B1B1B; --toast-text: #F6EFDC;
+  --booked-bg: rgba(192,57,43,.1);
+  --el-border: 3px solid #1B1B1B;
+  --panel-border: 4px solid #1B1B1B;
+  --el-shadow: 6px 6px 0 rgba(27,27,27,.85);
+  --panel-shadow: 9px 9px 0 rgba(27,27,27,.85);
+  --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-badge: 12px;
+  --decor-opacity: 0;
+}
+/* Полутон-«точки комикса» на фоне */
+body[data-theme="comic"] .bg-decor {
+  background:
+    radial-gradient(rgba(27,27,27,.12) 1.6px, transparent 2px),
+    #EFE5CD;
+  background-size: 22px 22px;
+}
+body[data-theme="comic"] .hero-title { text-transform: uppercase; font-weight: 800; transform: rotate(-1.5deg); }
+body[data-theme="comic"] .page-title { text-transform: uppercase; }
+body[data-theme="comic"] .steps li b { background: #E0A93B; padding: 0 6px; box-decoration-break: clone; }
+body[data-theme="comic"] .stamp span {
+  font-family: 'Rubik', sans-serif; font-weight: 900; text-transform: uppercase;
+  background: #C0392B; border: 4px solid #1B1B1B; box-shadow: 6px 6px 0 rgba(27,27,27,.8);
+}
+body[data-theme="comic"] .quest-badge { transform: rotate(4deg); clip-path: polygon(0 8%, 96% 0, 100% 88%, 6% 100%); }
+
+/* ============================================================
+   8. 🌈 POP MAGAZINE — сочные голубой/розовый/жёлтый, глянец
+   ============================================================ */
+body[data-theme="pop"] {
+  --page-bg: #FDF6EC;
+  --card: #FFFFFF;
+  --ink: #17233B;
+  --text: #17233B;
+  --muted: rgba(23,35,59,.68);
+  --accent: #FF5D8F;
+  --accent-soft: #4CC3F0;
+  --accent-2: #FFC93C;
+  --on-accent: #fff;
+  --on-accent-2: #17233B;
+  --danger: #FF5D8F;
+  --ok: #2BB673;
+  --font-display: 'Rubik', sans-serif;
+  --font-body: 'Montserrat', sans-serif;
+
+  --hero-bg:
+    repeating-linear-gradient(135deg, rgba(76,195,240,.12) 0 26px, transparent 26px 52px),
+    linear-gradient(160deg, #FFFFFF 0%, #FFE9F1 45%, #E7F7FF 100%);
+  --badge-bg: #FFC93C; --badge-text: #17233B; --badge-strong: #FF5D8F;
+  --window-bar: #4CC3F0; --bar-text: #17233B; --dot: #FF5D8F;
+  --chip-bg: #17233B; --chip-text: #FFF6EC;
+  --price-bg: #FFC93C; --price-text: #17233B;
+  --photo-bg: #E7F7FF;
+  --title-color: #17233B;
+  --title-shadow: 4px 4px 0 #FFC93C;
+  --header-bg: #17233B;
+  --header-border: 4px solid #FF5D8F;
+  --footer-bg: #17233B;
+  --footer-text: #FFF6EC;
+  --controls-bg: rgba(23,35,59,.06);
+  --input-bg: #FFFFFF;
+  --row-bg: rgba(255,255,255,.9);
+  --toast-bg: #17233B; --toast-text: #FFF6EC;
+  --booked-bg: rgba(255,93,143,.1);
+  --el-border: 3px solid #17233B;
+  --panel-border: 3px solid #17233B;
+  --el-shadow: 5px 5px 0 rgba(23,35,59,.9);
+  --panel-shadow: 8px 8px 0 rgba(76,195,240,.55);
+  --radius-sm: 10px; --radius-md: 14px; --radius-lg: 18px;
+  --decor-opacity: 0;
+}
+body[data-theme="pop"] .bg-decor {
+  background:
+    radial-gradient(circle at 8% 20%, rgba(255,93,143,.18) 0 40px, transparent 41px),
+    radial-gradient(circle at 92% 75%, rgba(76,195,240,.18) 0 60px, transparent 61px),
+    radial-gradient(circle at 70% 8%, rgba(255,201,60,.2) 0 30px, transparent 31px),
+    #FDF6EC;
+}
+body[data-theme="pop"] .hero-title { text-transform: uppercase; font-weight: 800; }
+body[data-theme="pop"] .hero-badge { background: #FF5D8F; color: #fff; }
+body[data-theme="pop"] .gift-name::after { content: " ✦"; color: #4CC3F0; }
+body[data-theme="pop"] .stamp span {
+  font-family: 'Rubik', sans-serif; font-weight: 900; text-transform: uppercase;
+  background: #FF5D8F; border: 4px solid #fff; outline: 3px solid #17233B; box-shadow: 6px 6px 0 rgba(23,35,59,.85);
+}
+body[data-theme="pop"] .pill.active { background: #4CC3F0; }
+
+/* ============================================================
+   9. 🐸 SWAMP QUEST — изумрудная топь, мшистые рамки, золото RPG
+   ============================================================ */
+body[data-theme="swamp"] {
+  --page-bg: #12241C;
+  --card: #1D3A2A;
+  --ink: #0B1812;
+  --text: #DCE8D3;
+  --muted: rgba(220,232,211,.7);
+  --accent: #D4AF37;
+  --accent-soft: #7FB069;
+  --accent-2: #3E5C48;
+  --on-accent: #12241C;
+  --on-accent-2: #DCE8D3;
+  --danger: #C4574E;
+  --ok: #7FB069;
+  --font-display: 'Rubik', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+
+  --hero-bg:
+    radial-gradient(700px 300px at 50% -10%, rgba(127,176,105,.28), transparent 70%),
+    linear-gradient(160deg, #1D3A2A 0%, #12241C 100%);
+  --badge-bg: #D4AF37; --badge-text: #12241C; --badge-strong: #7FB069;
+  --window-bar: #2C4A36; --bar-text: #D4AF37; --dot: #7FB069;
+  --chip-bg: #0B1812; --chip-text: #D4AF37;
+  --price-bg: #D4AF37; --price-text: #12241C;
+  --photo-bg: #2C4A36;
+  --title-color: #D4AF37;
+  --title-shadow: 3px 3px 0 #0B1812, 0 0 24px rgba(212,175,55,.35);
+  --header-bg: rgba(11,24,18,.95);
+  --header-border: 3px solid #3E5C48;
+  --footer-bg: #0B1812;
+  --footer-text: #DCE8D3;
+  --controls-bg: rgba(44,74,54,.5);
+  --input-bg: #16301F;
+  --row-bg: rgba(44,74,54,.4);
+  --toast-bg: #0B1812; --toast-text: #D4AF37;
+  --booked-bg: rgba(196,87,78,.16);
+  --el-border: 3px solid #3E5C48;
+  --panel-border: 4px solid #3E5C48;
+  --el-shadow: 0 0 0 2px #0B1812, 5px 5px 0 rgba(0,0,0,.55);
+  --panel-shadow: 0 0 0 2px #0B1812, 8px 8px 0 rgba(0,0,0,.55);
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px;
+  --decor-opacity: 0;
+}
+body[data-theme="swamp"] .bg-decor {
+  background:
+    radial-gradient(500px 260px at 12% 8%, rgba(127,176,105,.16), transparent 70%),
+    radial-gradient(600px 320px at 88% 85%, rgba(62,92,72,.4), transparent 70%),
+    radial-gradient(rgba(127,176,105,.07) 2px, transparent 3px),
+    #12241C;
+  background-size: auto, auto, 34px 34px, auto;
+}
+body[data-theme="swamp"] .hero-corner { border-color: #D4AF37; }
+body[data-theme="swamp"] .gift-price { box-shadow: 0 0 12px rgba(212,175,55,.5); }
+body[data-theme="swamp"] .quest-badge { clip-path: polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%); border-radius: 4px; }
+body[data-theme="swamp"] .qb-l2 { color: #D4AF37; }
+body[data-theme="swamp"] .steps li::before { background: #D4AF37; color: #12241C; }
+body[data-theme="swamp"] .stamp span {
+  font-family: 'Rubik', sans-serif; font-weight: 900; text-transform: uppercase;
+  background: rgba(196,87,78,.92); border-color: #D4AF37; box-shadow: 0 0 0 3px #0B1812, 5px 5px 0 rgba(0,0,0,.6);
+}
+body[data-theme="swamp"] .site-footer a { color: #D4AF37; }
+
+/* ---------- Служебно: скрыть hero-декор во всех нетематических случаях ---------- */
+body:not([data-theme="matcha"]):not([data-theme="extra-matcha"]):not([data-theme="strawberry-party"]) .hero-decor { opacity: 0; }
