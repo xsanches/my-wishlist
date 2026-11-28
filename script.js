@@ -64,7 +64,7 @@ const BLOB_HEADERS = {
 
 let DB = { lists: {}, removed: [] };        // общая база (в памяти)
 let BOOKS = {};                             // брони текущего вишлиста: { giftId: {by, at} }
-let dbBlobId = 6b0b369675de94618d3262f4;                        // id blob'а общей базы
+let dbBlobId = '6b0b369675de94618d3262f4';                        // id blob'а общей базы
 let currentListId = null;                   // открытый сейчас вишлист
 let editingListId = null;                   // вишлист, который редактируем в конструкторе
 let activeFilter = 'all';
