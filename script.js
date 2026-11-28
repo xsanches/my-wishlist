@@ -22,26 +22,25 @@
    ================================================================ */
 
 /* ЗАМЕНИТЕ ПАРОЛЬ ХОЗЯИНА */
-const OWNER_PASSWORD = 'Warten24680';
+const OWNER_PASSWORD = 'admin123';
 
-/* ЗАМЕНИТЕ при желании на свой бесплатный аккаунт хранилища.
-   По умолчанию используется публичный jsonblob.com REST API. */
-const BLOB_API = 'https://jsonblob.com/api/jsonBlob';
+/* ВСТАВЬТЕ ВАШ X-Master-Key С САЙТА JSONBIN.IO В КАВЫЧКИ НИЖЕ: */
+const JSONBIN_KEY = '$2a$10$yCltye0vosWP.8J23/kCPOt2Jz2cZSdO.oGCnLhuaWi1Eta.2Sz2a';
+const BLOB_API = 'https://jsonbin.io';
 
-/* Интервал фонового обновления данных с сервера (мс) */
 const REFRESH_MS = 20000;
-
-/* ID общей базы платформы. Хранится в URL (?db=...) и localStorage.
-   Первый посетитель создаёт blob и «зародышеывает» базу. */
 const LS_DB_KEY   = 'wishlist_platform_db_id';
-const LS_DATA_KEY = 'wishlist_platform_data';   // резервная копия всей базы
-const LS_GUEST    = 'wishlist_guest_name';      // имя последнего гостя
-const LS_ADMIN    = 'wishlist_admin_session';   // sessionStorage-флаг хозяина
-const LS_MYLISTS  = 'wishlist_my_list_ids';     // какие списки созданы с этого браузера
+const LS_DATA_KEY = 'wishlist_platform_data';
+const LS_GUEST    = 'wishlist_guest_name';
+const LS_ADMIN    = 'wishlist_admin_session';
+const LS_MYLISTS  = 'wishlist_my_list_ids';
 
-/* Ключ доступа к jsonblob: без него GET чужого blob вернёт 404,
-   поэтому ID blob'ов всегда возвращаются в заголовке Location. */
-const BLOB_HEADERS = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
+const BLOB_HEADERS = {
+  'Content-Type': 'application/json',
+  'X-Master-Key': JSONBIN_KEY,
+  'X-Bin-Private': 'false'
+};
+
 
 /* ================================================================
    2. ХРАНИЛИЩЕ: СТРУКТУРА ДАННЫХ + СЕТЬ + РЕЗЕРВНАЯ КОПИЯ
@@ -92,24 +91,41 @@ function saveLocal() {
   } catch (e) { console.warn('Не удалось сохранить резервную копию:', e); }
 }
 
-/* ---------- Сетевые операции (fetch) ---------- */
+/* ---------- Сетевые операции (fetch для jsonbin.io) ---------- */
 async function createBlob(data) {
-  const r = await fetch(BLOB_API, { method: 'POST', headers: BLOB_HEADERS, body: JSON.stringify(data) });
+  const r = await fetch(BLOB_API, {
+    method: 'POST',
+    headers: BLOB_HEADERS,
+    body: JSON.stringify(data)
+  });
   if (!r.ok) throw new Error('createBlob HTTP ' + r.status);
-  const loc = r.headers.get('Location') || '';
-  const id = loc.split('/').pop();
-  if (!id) throw new Error('createBlob: нет ID в Location');
+  const res = await r.json();
+  const id = res && res.metadata && res.metadata.id;
+  if (!id) throw new Error('createBlob: нет ID в ответе');
   return id;
 }
+
 async function getBlob(id) {
-  const r = await fetch(BLOB_API + '/' + id);
+  const r = await fetch(BLOB_API + '/' + id + '/latest', {
+    headers: { 'X-Master-Key': JSONBIN_KEY }
+  });
   if (!r.ok) throw new Error('getBlob HTTP ' + r.status);
-  return await r.json();
+  const res = await r.json();
+  return res.record;
 }
+
 async function putBlob(id, data) {
-  const r = await fetch(BLOB_API + '/' + id, { method: 'PUT', headers: BLOB_HEADERS, body: JSON.stringify(data) });
+  const r = await fetch(BLOB_API + '/' + id, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Master-Key': JSONBIN_KEY
+    },
+    body: JSON.stringify(data)
+  });
   if (!r.ok) throw new Error('putBlob HTTP ' + r.status);
 }
+
 
 /* Полная синхронизация базы с сервером (или создание новой) */
 async function syncBase({ silent = false } = {}) {
